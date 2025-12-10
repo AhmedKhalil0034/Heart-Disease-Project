@@ -47,6 +47,82 @@ head(final_cluster_data)
 summary(final_cluster_data[, numeric_cols])
 str(final_cluster_data)
 
+# kmeans clustering 
+install.packages("cluster")
+install.packages("factoextra")
+library("cluster")
+library("factoextra")
+# find the best k for all features 
+data_scaled<-scale(data)
+fviz_nbclust(data_scaled,kmeans,method="wss")
+fviz_nbclust(data_scaled,kmeans,method="silhouette")
+wss_values <- numeric()
+#   i did it manually for  all features 
+for (k in 1:10) {
+  km <- kmeans(data_scaled, centers = k, nstart = 25)
+  wss_values[k] <- km$tot.withinss
+}
+wss_values   
+plot(1:10, wss_values,
+     type = "b",
+     pch = 19,
+     xlab = "Number of Clusters ",
+     ylab = "Total Within-Cluster Sum of Squares (WSS)",
+     main = "Elbow Method Using WSS")
+#  the best k = 2 for all features 
+kc <- kmeans(data_scaled, centers = 2)
+kc
+# draw clusters 
+fviz_cluster(kc, data = data_scaled)
+# find optimal k with removing some features 
+data1<-data[, c("restecg", "fbs", "cp", "thalach","exang")]
+data_scaled1<-scale(data1)
+fviz_nbclust(data_scaled1,kmeans,method="wss")
+fviz_nbclust(data_scaled1,kmeans,method="silhouette")
+
+kc1 <- kmeans(data_scaled1, centers = 2)
+kc1
+# draw clusters 
+fviz_cluster(kc1, data = data_scaled1)
+
+kc2 <- kmeans(data_scaled1, centers = 8)
+kc2
+# draw clusters 
+fviz_cluster(kc2, data = data_scaled1)
+
+data2 <- data[, c("age", "fbs", "chol", "thalach")]
+data_scaled2 <-scale(data2)
+fviz_nbclust(data_scaled2,kmeans,method="wss")
+fviz_nbclust(data_scaled2,kmeans,method="silhouette")
+#  the best k =2 for 4 features
+kc <- kmeans(data_scaled2, centers = 2)
+kc
+# draw clusters 
+fviz_cluster(kc, data = data_scaled2)
+
+data3<- data[, c("age", "oldpeak", "chol", "slope")]
+data_scaled3<- scale(data3)
+fviz_nbclust(data_scaled3,kmeans,method="wss")
+fviz_nbclust(data_scaled3,kmeans,method="silhouette")
+#  the best k =2 
+kc <- kmeans(data_scaled3, centers = 2)
+kc
+# draw clusters 
+fviz_cluster(kc, data = data_scaled3)
+
+data4<- data[, c( "oldpeak", "chol", "slope")]
+data_scaled4 <- scale(data4) 
+fviz_nbclust(data_scaled4,kmeans,method="wss")
+fviz_nbclust(data_scaled4,kmeans,method="silhouette")
+#  the best k =2 
+kc1 <- kmeans(data_scaled4, centers = 2)
+kc1
+fviz_cluster(kc1, data = data_scaled4)
+kc2 <- kmeans(data_scaled4, centers = 6)
+kc2
+fviz_cluster(kc2, data = data_scaled4)
+
+
 # hierarchical clustering 
 data_scale<-scale(data)
 distination<- dist(data_scale)
