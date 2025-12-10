@@ -15,7 +15,6 @@ sum(duplicated(data))
 str(data)
 
 #Feature Engineering & Preprocessing
-#data <- read.csv("Heartdiseas.csv")
 #make age groups
 data$AgeGroup <- "Senior" # Default
 data$AgeGroup[data$age < 60] <- "Middle_Aged"
@@ -37,9 +36,7 @@ clustering_data <- data[, numeric_cols]
 #Scaling
 data_scaled <- scale(clustering_data)
 summary(data_scaled)
-#write.csv(data, "Heart_Disease_Full_Features.csv", row.names = FALSE)
 data_scaled_df <- as.data.frame(data_scaled)
-#write.csv(data_scaled_df, "Heart_Disease_Scaled_Numeric.csv", row.names = FALSE)
 
 # kmeans clustering 
 install.packages("cluster")
@@ -136,6 +133,7 @@ abline(h=3,col="red")
 DB_SCAN <- dbscan(data_scale,eps=3,minPts = 5)
 data$DBSCAN_cluster<-DB_SCAN$cluster
 table(data$DBSCAN_cluster)plot(data[,1],data[,2],col=data$DBSCAN_cluster +1,pch=19,xlab = "feature 1",ylab = "feature 2")
+
 
 
 
