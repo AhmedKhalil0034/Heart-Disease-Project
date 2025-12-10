@@ -15,37 +15,31 @@ sum(duplicated(data))
 str(data)
 
 #Feature Engineering & Preprocessing
-numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak")
-
-data_scaled <- data
-data_scaled[numeric_cols] <- scale(data[numeric_cols])
-
-library(fastDummies)
-cat_cols <- c("sex", "cp", "fbs", "restecg", "exang", "slope")
-
-data_prep <- dummy_cols(
-  data_scaled,
-  select_columns = cat_cols,
-  remove_first_dummy = FALSE,      # keep all levels for interpretability
-  remove_selected_columns = TRUE   # drop original categorical columns
-)
-
-data_analysis <- data
-data_analysis$AgeGroup <- cut(
-  data$age,
-  breaks = c(0, 45, 60, 100),
-  labels = c("Young", "Middle", "Senior"),
-  right = TRUE
-)
-data_analysis$HighBP <- ifelse(data$trestbps > 140, 1, 0)
-
-final_cluster_data <- data_prep
-
-write.csv(final_cluster_data, "heart_disease_preprocessed.csv", row.names = FALSE)
-
-head(final_cluster_data)
-summary(final_cluster_data[, numeric_cols])
-str(final_cluster_data)
+#data <- read.csv("Heartdiseas.csv")
+#make age groups
+data$AgeGroup <- "Senior" # Default
+data$AgeGroup[data$age < 60] <- "Middle_Aged"
+data$AgeGroup[data$age < 40] <- "Young"
+data$AgeGroup <- as.factor(data$AgeGroup)
+#Blood pressure categories
+data$BPCategory <- "High_BP"
+data$BPCategory[data$trestbps < 130] <- "Elevated"
+data$BPCategory[data$trestbps < 120] <- "Normal"
+data$BPCategory <- as.factor(data$BPCategory)
+#convert categorical variables to factors
+data$sex <- as.factor(data$sex)
+data$cp <- as.factor(data$cp)
+data$fbs <- as.factor(data$fbs)
+data$exang <- as.factor(data$exang)
+#creating a subset of numeric columns
+numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak") 
+clustering_data <- data[, numeric_cols]
+#Scaling
+data_scaled <- scale(clustering_data)
+summary(data_scaled)
+#write.csv(data, "Heart_Disease_Full_Features.csv", row.names = FALSE)
+data_scaled_df <- as.data.frame(data_scaled)
+#write.csv(data_scaled_df, "Heart_Disease_Scaled_Numeric.csv", row.names = FALSE)
 
 # kmeans clustering 
 install.packages("cluster")
@@ -142,5 +136,6 @@ abline(h=3,col="red")
 DB_SCAN <- dbscan(data_scale,eps=3,minPts = 5)
 data$DBSCAN_cluster<-DB_SCAN$cluster
 table(data$DBSCAN_cluster)plot(data[,1],data[,2],col=data$DBSCAN_cluster +1,pch=19,xlab = "feature 1",ylab = "feature 2")
+
 
 
