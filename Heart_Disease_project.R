@@ -1,3 +1,4 @@
+# Data Acquisition & Cleaning
 data <- read.table("Heartdiseas.txt", sep = ",", header = TRUE)
 names(data)
 head(data)
@@ -12,7 +13,6 @@ sum(duplicated(data))
 data <- data[!duplicated(data), ]
 sum(duplicated(data))
 str(data)
-#write.csv(data, "Heartdiseas.csv", row.names = FALSE)
 
 #Feature Engineering & Preprocessing
 numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak")
@@ -142,4 +142,5 @@ abline(h=3,col="red")
 DB_SCAN <- dbscan(data_scale,eps=3,minPts = 5)
 data$DBSCAN_cluster<-DB_SCAN$cluster
 table(data$DBSCAN_cluster)plot(data[,1],data[,2],col=data$DBSCAN_cluster +1,pch=19,xlab = "feature 1",ylab = "feature 2")
+
 
