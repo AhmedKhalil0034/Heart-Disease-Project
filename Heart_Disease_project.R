@@ -63,6 +63,7 @@ plot(1:10, wss_values,
 kc <- kmeans(data_scaled, centers = 2 , nstart = 25,
              iter.max = 500 )
 kc
+fviz_cluster(kc, data = data_scaled)
 # Total sum of squares
 tss <- sum(scale(data_scaled, scale = FALSE)^2)
 
