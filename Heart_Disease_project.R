@@ -44,7 +44,6 @@ install.packages("factoextra")
 library("cluster")
 library("factoextra")
 # find the best k for all features 
-data_scaled<-scale(data)
 fviz_nbclust(data_scaled,kmeans,method="wss")
 fviz_nbclust(data_scaled,kmeans,method="silhouette")
 wss_values <- numeric()
@@ -61,58 +60,76 @@ plot(1:10, wss_values,
      ylab = "Total Within-Cluster Sum of Squares (WSS)",
      main = "Elbow Method Using WSS")
 #  the best k = 2 for all features 
-kc <- kmeans(data_scaled, centers = 2)
+kc <- kmeans(data_scaled, centers = 2 , nstart = 25,
+             iter.max = 500 )
 kc
+# Total sum of squares
+tss <- sum(scale(data_scaled, scale = FALSE)^2)
+
+# Between-cluster sum of squares
+bss <-kc$betweenss
+
+# Ratio BSS/TSS
+ratio <- bss / tss
+tss
+bss 
+ratio # 24.7 %
+
 # draw clusters 
 fviz_cluster(kc, data = data_scaled)
 # find optimal k with removing some features 
-data1<-data[, c("restecg", "fbs", "cp", "thalach","exang")]
-data_scaled1<-scale(data1)
-fviz_nbclust(data_scaled1,kmeans,method="wss")
-fviz_nbclust(data_scaled1,kmeans,method="silhouette")
-
-kc1 <- kmeans(data_scaled1, centers = 2)
-kc1
-# draw clusters 
+data1 <- data[, c("thalach","restecg")]
+data_scaled1 <- scale(data1)
+fviz_nbclust(data_scaled1, kmeans, method = "wss")
+fviz_nbclust(data_scaled1, kmeans, method = "silhouette")
+kc1 <- kmeans(data_scaled1, centers = 4, nstart = 25, iter.max = 500)
 fviz_cluster(kc1, data = data_scaled1)
+# Total sum of squares
+tss <- sum(scale(data_scaled1, scale = FALSE)^2)
 
-kc2 <- kmeans(data_scaled1, centers = 8)
-kc2
-# draw clusters 
-fviz_cluster(kc2, data = data_scaled1)
+# Between-cluster sum of squares
+bss <-kc1$betweenss
 
-data2 <- data[, c("age", "fbs", "chol", "thalach")]
-data_scaled2 <-scale(data2)
-fviz_nbclust(data_scaled2,kmeans,method="wss")
-fviz_nbclust(data_scaled2,kmeans,method="silhouette")
-#  the best k =2 for 4 features
-kc <- kmeans(data_scaled2, centers = 2)
-kc
-# draw clusters 
-fviz_cluster(kc, data = data_scaled2)
+# Ratio BSS/TSS
+ratio <- bss / tss
+tss
+bss 
+ratio # 83.18 % 
+# Subset 2
+data2 <- data[, c("age", "chol", "thalach")]
+data_scaled2 <- scale(data2)
+fviz_nbclust(data_scaled2, kmeans, method = "wss")
+fviz_nbclust(data_scaled2, kmeans, method = "silhouette")
+kc2 <- kmeans(data_scaled2, centers = 3,nstart = 25, iter.max = 500)
+fviz_cluster(kc2, data = data_scaled2)
+# Total sum of squares
+tss <- sum(scale(data_scaled2, scale = FALSE)^2)
 
-data3<- data[, c("age", "oldpeak", "chol", "slope")]
-data_scaled3<- scale(data3)
-fviz_nbclust(data_scaled3,kmeans,method="wss")
-fviz_nbclust(data_scaled3,kmeans,method="silhouette")
-#  the best k =2 
-kc <- kmeans(data_scaled3, centers = 2)
-kc
-# draw clusters 
-fviz_cluster(kc, data = data_scaled3)
+# Between-cluster sum of squares
+bss <-kc2$betweenss
+# Ratio BSS/TSS
+ratio <- bss / tss
+tss
+bss 
+ratio # 47.5% 
+# Subset 3
+data3 <- data[, c("age", "oldpeak", "chol")]
+data_scaled3 <- scale(data3)
+fviz_nbclust(data_scaled3, kmeans, method = "wss")
+fviz_nbclust(data_scaled3, kmeans, method = "silhouette")
+kc3 <- kmeans(data_scaled3, centers = 3,nstart = 25, iter.max = 500)
+fviz_cluster(kc3, data = data_scaled3)
+# Total sum of squares
+tss <- sum(scale(data_scaled3, scale = FALSE)^2)
 
-data4<- data[, c( "oldpeak", "chol", "slope")]
-data_scaled4 <- scale(data4) 
-fviz_nbclust(data_scaled4,kmeans,method="wss")
-fviz_nbclust(data_scaled4,kmeans,method="silhouette")
-#  the best k =2 
-kc1 <- kmeans(data_scaled4, centers = 2)
-kc1
-fviz_cluster(kc1, data = data_scaled4)
-kc2 <- kmeans(data_scaled4, centers = 6)
-kc2
-fviz_cluster(kc2, data = data_scaled4)
+# Between-cluster sum of squares
+bss <-kc3$betweenss
 
+# Ratio BSS/TSS
+ratio <- bss / tss
+tss
+bss 
+ratio # 45.6%
 
 # hierarchical clustering 
 data_scale<-scale(data)
