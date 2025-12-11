@@ -214,19 +214,19 @@ sil_cardio <- silhouette(kmeans_cardio$cluster, dist(cardio_features))
 avg_sil_cardio <- mean(sil_cardio[, 3])
 
 # Clinical features
-clinical_features <- data_scaled[, c("oldpeak", "age", "chol", "thalach")]  # عدّل حسب اللي عندك
+clinical_features <- data_scaled[, c("oldpeak", "age", "chol", "thalach")] 
 kmeans_clinical <- kmeans(clinical_features, centers = 3, nstart = 25)
 sil_clinical <- silhouette(kmeans_clinical$cluster, dist(clinical_features))
 avg_sil_clinical <- mean(sil_clinical[, 3])
 
 # Demographics
-demo_features <- data_scaled[, c("age", "trestbps")]  # عدّل حسب اللي عندك
+demo_features <- data_scaled[, c("age", "trestbps")]  
 kmeans_demo <- kmeans(demo_features, centers = 3, nstart = 25)
 sil_demo <- silhouette(kmeans_demo$cluster, dist(demo_features))
 avg_sil_demo <- mean(sil_demo[, 3])
 
 # Engineered features
-engineered_features <- data_scaled[, c("chol", "thalach", "oldpeak", "age", "trestbps")]  # مثال
+engineered_features <- data_scaled[, c("chol", "thalach", "oldpeak", "age", "trestbps")]  
 kmeans_engineered <- kmeans(engineered_features, centers = 3, nstart = 25)
 sil_engineered <- silhouette(kmeans_engineered$cluster, dist(engineered_features))
 avg_sil_engineered <- mean(sil_engineered[, 3])
@@ -381,5 +381,6 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
