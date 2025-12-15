@@ -263,11 +263,6 @@ Our comprehensive clustering analysis revealed significant heterogeneity in the 
 ### 3.3 K-Means Clustering Performance
 
 #### 3.3.1 Full Feature Set Results
-
-![Elbow Method](./WhatsApp%20Image%202025-12-11%20at%2017.48.18_c670e221.jpg)
-
-*Figure 1:  The elbow appears at k=2, indicating diminishing returns beyond this point.*
-
 **Optimal K: 2 clusters**
 
 **Performance Metrics:**
@@ -287,7 +282,7 @@ This relatively low variance explanation suggests that using all features introd
 - **BSS/TSS Ratio: 83.18%** ✓ BEST PERFORMANCE
 - Silhouette Score: [highest among K-Means variants]
 
-![Best Subset Clusters](./WhatsApp Image 2025-12-11 at 17.48.44_fb76b117.jpg)
+![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_fb76b117.jpg)
 
 *Figure 3: Optimal clustering using thalach and restecg features (k=4). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 
@@ -296,13 +291,13 @@ This relatively low variance explanation suggests that using all features introd
 **Subset 2: age + chol + thalach (k=3)**
 - BSS/TSS Ratio: 47.5%
 - Moderate performance improvement over full features
-![Best Subset Clusters](./WhatsApp Image 2025-12-11 at 17.48.44_b20e0fd3.jpg)
+![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_b20e0fd3.jpg)
 
 *Figure 4: Optimal clustering  (k=3). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 **Subset 3: age + oldpeak + chol (k=3)**
 - BSS/TSS Ratio: 45.6%
 - Similar performance to Subset 2
-![Best Subset Clusters](./WhatsApp Image 2025-12-11 at 17.48.44_f8dbfbbe.jpg)
+![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_f8dbfbbe.jpg)
 
 *Figure 5: Optimal clustering  (k=3). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 ### 3.4 DBSCAN Clustering Performance
