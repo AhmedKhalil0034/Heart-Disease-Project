@@ -1,3 +1,12 @@
+install.packages("cluster")
+install.packages("factoextra")
+install.packages("corrplot")
+install.packages("dbscan")
+install.packages("ggplot2")
+install.packages("clusterCrit")
+install.packages("dendextend")
+
+
 # Data Acquisition & Cleaning
 data <- read.table("Heartdiseas.txt", sep = ",", header = TRUE)
 names(data)
@@ -15,9 +24,7 @@ sum(duplicated(data))
 data$sex <- as.factor(data$sex)
 data$cp <- as.factor(data$cp)
 data$fbs <- as.factor(data$fbs)
-data$restecg <- as.factor(data$restecg)
 data$exang <- as.factor(data$exang)
-data$slope <- as.factor(data$slope)
 str(data)
 
 #Feature Engineering & Preprocessing
@@ -40,8 +47,6 @@ summary(data_scaled)
 data_scaled_df <- as.data.frame(data_scaled)
 
 # kmeans clustering 
-install.packages("cluster")
-install.packages("factoextra")
 library("cluster")
 library("factoextra")
 # find the best k for all features 
@@ -132,37 +137,180 @@ tss
 bss 
 ratio # 45.6%
 
-# hierarchical clustering 
-data_scale<-scale(data)
-distination<- dist(data_scale)
-plot(hierarchical_clustring, labels = FALSE, hang = -1)
-hierarchical_clustring<-hclust(distination,method = "ward.D2")
-par(mar = c(4,4,2,2))
-plot(hierarchical_clustring)
-clusters_hc<-cutree(hierarchical_clustring,k=3)
-data$HC_Cluster<-clusters_hc
-table(data$HC_Cluster)
-plot(data[,1],data[,2],col=data$HC_Cluster,pch=19,xlab = "feature 1",ylab = "feature 2")
-#DBSCAN 
-install.packages("dbscan")
+
+
+
+
+# DBSCAN
+
 library(dbscan)
-kNNdistplot(data_scale,k=5)
-abline(h=3,col="red")
-DB_SCAN <- dbscan(data_scale,eps=3,minPts = 5)
-data$DBSCAN_cluster<-DB_SCAN$cluster
-table(data$DBSCAN_cluster)plot(data[,1],data[,2],col=data$DBSCAN_cluster +1,pch=19,xlab = "feature 1",ylab = "feature 2")
+library(ggplot2)
+# DBSCAN All Features Model (All Features)
+# find best eps and min points it is 5 feature the minpoints= 2 * number of features
+kNNdistplot(data_scaled_df, k =10)
+abline(h = 2, col = "red") 
+db_base <- dbscan(data_scaled_df, eps = 2, minPts = 10)
+# Visualization 
+pca_results_base <- prcomp(data_scaled_df, scale. = FALSE)
+pca_data_base <- as.data.frame(pca_results_base$x[, 1:2])
+pca_data_base$DBSCAN_Cluster <- as.factor(db_base$cluster)
+plot_dbscan_base <- ggplot(pca_data_base, aes(x = PC1, y = PC2, color = DBSCAN_Cluster)) +
+  geom_point(alpha = 0.8, size = 3) +
+  scale_color_manual(values = c("0" = "gray50", "1" = "blue")) +
+  labs(title = "All Features Model: DBSCAN Clustering ",
+       subtitle = "All Features", color = "Cluster ID") +
+  theme_minimal()
+print(plot_dbscan_base)
+print(table(db_base$cluster))
+# DBSCAN Model 1: Subsetting Features (thalach, restecg)
+# find best eps and min points it is 2 feature the minpoints= 2 * number of features
+kNNdistplot(data_scaled1, k =4)
+abline(h = 0.25, col = "red") 
+db1 <- dbscan(data_scaled1, eps = 0.25, minPts = 4)
+# Visualization 
+plot_dbscan1 <- ggplot(plot_data1, aes(x = thalach, y = restecg, color = as.factor(DBSCAN_Cluster))) +
+  geom_point(alpha = 0.8, size = 3) +
+  scale_color_manual(values = c("0" = "gray50", "1" = "blue", "2" = "green", "3" = "orange")) +
+  labs(title = "Model 1: DBSCAN Clustering (thalach vs. restecg)",
+       subtitle = "3 distinct clusters detected", color = "Cluster ID") +
+  theme_minimal()
+print(plot_dbscan1)
+print(table(db1$cluster))
+print("Results show 3 clusters and 10 noise points.")
+# DBSCAN Model 2: Subsetting Features (age, chol, thalach)
+# find best eps and min points it is 3 feature the minpoints= 2 * number of features
+kNNdistplot(data_scaled2, k =6)
+abline(h = 1.5, col = "red") 
+db2 <- dbscan(data_scaled2, eps = 1.5, minPts = 6)
+# Visualization
+plot_dbscan2 <- ggplot(pca_data_2, aes(x = PC1, y = PC2, color = as.factor(DBSCAN_Cluster))) +
+  geom_point(alpha = 0.8, size = 3) +
+  scale_color_manual(values = c("0" = "gray50", "1" = "blue")) +
+  labs(title = "Model 2: DBSCAN Clustering (age, chol, thalach)", color = "Cluster ID") +
+  theme_minimal()
+print(plot_dbscan2)
+print(table(db2$cluster))
+print("Results show 1 cluster and 1 noise point")
+# DBSCAN Model 3: Subsetting Features (age, oldpeak, chol)
+# find best eps and min points it is 3 feature the minpoints= 2 * number of features
+kNNdistplot(data_scaled3, k =6)
+abline(h = 1.5, col = "red") 
+db3 <- dbscan(data_scaled3, eps = 1.5, minPts = 6)
+# Visualization 
+plot_dbscan3 <- ggplot(pca_data_3, aes(x = PC1, y = PC2, color = as.factor(DBSCAN_Cluster))) +
+  geom_point(alpha = 0.8, size = 3) +
+  scale_color_manual(values = c("0" = "gray50", "1" = "blue")) +
+  labs(title = "Model 3: DBSCAN Clustering (age, oldpeak, chol)", color = "Cluster ID") +
+  theme_minimal()
+print(plot_dbscan3)
+print(table(db3$cluster))
+print("Results show 1 cluster and 4 noise points.")
+# Create a table for comparison
+comparison_df <- data.frame(
+  Model = c("A (Baseline)", "B (thalach, restecg)", "C (age, chol, thalach)", "D (age, oldpeak, chol)"),
+  Features = c("All 5 Numeric", "thalach, restecg", "age, chol, thalach", "age, oldpeak, chol"),
+  Eps = c(2.0, 0.25, 1.5, 1.5),
+  
+  MinPts = c(10, 4, 6, 6),
+  
+  Num_Clusters = c(length(table(db_base$cluster)) - 1,
+                   length(table(db1$cluster)) - 1,
+                   length(table(db2$cluster)) - 1,
+                   length(table(db3$cluster)) - 1),
+  Noise_Points = c(table(db_base$cluster)["0"],
+                   table(db1$cluster)["0"],
+                   table(db2$cluster)["0"],
+                   table(db3$cluster)["0"]),
+  Key_Finding = c("Single large cluster (low separation).",
+                  "Excellent separation: 3 distinct clusters found.",
+                  "Poor separation: Almost all points in 1 cluster.",
+                  "Poor separation: Single large cluster.")
+)
+print(comparison_df)
+print("The most influential features for DBSCAN clustering are thalach and restecg (Model B).")
+print("This combination produced 3 distinct clusters, showing clear density separation.")
+print("Models including age and chol failed to separate the data, resulting in one dominant cluster.")
 
 
 
 
+# HIERARCHICAL CLUSTERING
 
+library(cluster)
+library(factoextra)
+library(dendextend)
+# 1. All Features
+# Using the scaled data from your previous analysis
+data_scaled <- scale(data[, sapply(data, is.numeric)])
+dist_matrix <- dist(data_scaled, method = "euclidean")
+hc_complete <- hclust(dist_matrix, method = "complete")
+hc_average <- hclust(dist_matrix, method = "average")
+hc_single <- hclust(dist_matrix, method = "single")
+hc_ward <- hclust(dist_matrix, method = "ward.D2")
+par(mfrow = c(2, 2))
+plot(hc_complete, main = "Complete Linkage", xlab = "", sub = "", cex = 0.6)
+plot(hc_average, main = "Average Linkage", xlab = "", sub = "", cex = 0.6)
+plot(hc_single, main = "Single Linkage", xlab = "", sub = "", cex = 0.6)
+plot(hc_ward, main = "Ward's Method", xlab = "", sub = "", cex = 0.6)
+par(mfrow = c(1, 1))
+fviz_dend(hc_ward, k = 2, cex = 0.5,main = "Hierarchical Clustering Dendrogram (Ward's Method)",color_labels_by_k = TRUE,rect = TRUE)
+# Cut tree to get clusters (k=2 based on your kmeans analysis)
+hc_clusters <- cutree(hc_ward, k = 2)
+table(hc_clusters)
+# Visualize clusters
+fviz_cluster(list(data = data_scaled, cluster = hc_clusters),main = "Hierarchical Clustering - All Features (k=2)")
+# 2. Subset 1: restecg, fbs, cp, thalach, exang
+data1_numeric <- data.frame(
+  restecg = as.numeric(data$restecg),
+  fbs = as.numeric(data$fbs),
+  cp = as.numeric(data$cp),
+  thalach = data$thalach,
+  exang = as.numeric(data$exang)
+)
+data_scaled1 <- scale(data1_numeric)
+dist_matrix1 <- dist(data_scaled1, method = "euclidean")
+hc_ward1 <- hclust(dist_matrix1, method = "ward.D2")
+fviz_dend(hc_ward1, k = 2, cex = 0.5,main = "Hierarchical Clustering - Subset 1", color_labels_by_k = TRUE, rect = TRUE)
+hc_clusters1 <- cutree(hc_ward1, k = 2)
+fviz_cluster(list(data = data_scaled1, cluster = hc_clusters1),  main = "Hierarchical Clustering - Subset 1 (k=2)")
+# 3. Subset 2: age, fbs, chol, thalach
+data2_numeric <- data.frame(
+  age = data$age,
+  fbs = as.numeric(data$fbs),
+  chol = data$chol,
+  thalach = data$thalach
+)
+data_scaled2 <- scale(data2_numeric)
+dist_matrix2 <- dist(data_scaled2, method = "euclidean")
+hc_ward2 <- hclust(dist_matrix2, method = "ward.D2")
+fviz_dend(hc_ward2, k = 2, cex = 0.5,main = "Hierarchical Clustering - Subset 2",color_labels_by_k = TRUE, rect = TRUE)
+hc_clusters2 <- cutree(hc_ward2, k = 2)
+fviz_cluster(list(data = data_scaled2, cluster = hc_clusters2), main = "Hierarchical Clustering - Subset 2 (k=2)")
+# 4. Subset 3: age, oldpeak, chol, slope
+data_scaled3 <- scale(data[, c("age", "oldpeak", "chol", "slope")])
+dist_matrix3 <- dist(data_scaled3, method = "euclidean")
+hc_ward3 <- hclust(dist_matrix3, method = "ward.D2")
+fviz_dend(hc_ward3, k = 2, cex = 0.5,main = "Hierarchical Clustering - Subset 3",color_labels_by_k = TRUE, rect = TRUE)
+hc_clusters3 <- cutree(hc_ward3, k = 2)
+fviz_cluster(list(data = data_scaled3, cluster = hc_clusters3),main = "Hierarchical Clustering - Subset 3 (k=2)")
+# 5. Subset 4: oldpeak, chol, slope
+data_scaled4 <- scale(data[, c("oldpeak", "chol", "slope")])
+dist_matrix4 <- dist(data_scaled4, method = "euclidean")
+hc_ward4 <- hclust(dist_matrix4, method = "ward.D2")
+fviz_dend(hc_ward4, k = 2, cex = 0.5, main = "Hierarchical Clustering - Subset 4", color_labels_by_k = TRUE, rect = TRUE)
+hc_clusters4 <- cutree(hc_ward4, k = 2)
+fviz_cluster(list(data = data_scaled4, cluster = hc_clusters4), main = "Hierarchical Clustering - Subset 4 (k=2)")
+# Calculate silhouette scores for comparison
+library(cluster)
+# For Hierarchical
+sil_hc <- silhouette(hc_result, dist(data_scaled4))
+cat("Hierarchical Average Silhouette Width:", mean(sil_hc[, 3]), "\n")
 
 
 
 # Gwargios Task
-install.packages("cluster")
+
 library(cluster)
-install.packages("corrplot")
 library(corrplot)
 
 # 1
@@ -383,6 +531,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
