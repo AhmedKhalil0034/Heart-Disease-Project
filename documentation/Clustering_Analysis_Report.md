@@ -272,7 +272,7 @@ Our comprehensive clustering analysis revealed significant heterogeneity in the 
 
 This relatively low variance explanation suggests that using all features introduces noise and reduces cluster separation quality.
 
-![K-Means Clusters](./WhatsApp Image 2025-12-11 at 17.48.44_02fadf07.jpg)
+![K-Means Clusters](./WhatsAppImage2025-12-11at17.48.44_02fadf07.jpg)
 
 *Figure 2: K-Means clustering visualization with all features (k=2). The clusters show moderate overlap, indicating suboptimal separation.*
 
