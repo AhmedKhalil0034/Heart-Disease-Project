@@ -307,9 +307,104 @@ fviz_cluster(list(data = data_scaled4, cluster = hc_clusters4), main = "Hierarch
 # Calculate silhouette scores for comparison
 library(cluster)
 # For Hierarchical
-sil_hc <- silhouette(hc_result, dist(data_scaled4))
-cat("Hierarchical Average Silhouette Width:", mean(sil_hc[, 3]), "\n")
+#sil_hc <- silhouette(hc_result, dist(data_scaled4))
+#cat("Hierarchical Average Silhouette Width:", mean(sil_hc[, 3]), "\n")
+#---------------------------------------
+#sara task
+#Implement GMM clustering using mclust.
+library(mclust)
 
+data_gmm <- data_scaled   
+gmm_model <- Mclust(data_gmm)
+# GMM automatically selected the optimal model and number of clusters using BIC
+summary(gmm_model) # Best covariance model is => VEV
+print("number of clusters: ")
+gmm_model$G 
+
+# Assign GMM cluster labels
+clusters_gmm <- gmm_model$classification
+print("GMM Cluster Sizes:")
+print(table(clusters_gmm))
+
+# Add GMM clusters to dataset
+data$GMM_Cluster <- clusters_gmm
+
+# Cluster-wise feature means
+cluster_means_gmm <- aggregate(data_gmm,by = list(Cluster = clusters_gmm),FUN = mean)
+
+print("Mean values of features per GMM cluster:")
+print(cluster_means_gmm)
+
+#Visualizations
+plot(gmm_model, what = "classification")
+plot(gmm_model, what = "BIC")
+ 
+#Compare GMM results with K-Means, Hierarchical, and DBSCAN.
+# KMeans
+kmeans_clusters <- kc$cluster
+
+# Hierarchical
+hc_cluster<- hc_clusters
+
+# DBSCAN
+dbscan_clusters <- db_base$cluster
+
+# GMM
+gmm_clusters <- clusters_gmm
+#K-Means Silhouette
+sil_kmeans <- silhouette(kmeans_clusters, dist(data_scaled))
+mean_sil_kmeans <- mean(sil_kmeans[, 3])
+print(paste("K-Means Silhouette Score:", round(mean_sil_kmeans, 3)))
+
+#Hierarchical Silhouette
+sil_hc <- silhouette(hc_clusters, dist(data_scaled))
+mean_sil_hc <- mean(sil_hc[, 3])
+print(paste("Hierarchical Silhouette Score:", round(mean_sil_hc, 3)))
+
+#DBSCAN Silhouette
+
+sil_db <- silhouette(dbscan_clusters,dist(data_scaled))
+mean_sil_db <- mean(sil_db[, 3])
+print(paste("DBSCAN Silhouette Score:", round(mean_sil_db, 3)))
+
+#GMM Silhouette
+sil_gmm <- silhouette(gmm_clusters, dist(data_scaled))
+mean_sil_gmm <- mean(sil_gmm[, 3])
+print(paste("GMM Silhouette Score:", round(mean_sil_gmm, 3)))
+
+#Silhouette Scores
+silhouette_comparison <- data.frame(
+  Model = c("K-Means", "Hierarchical", "GMM", "DBSCAN"),
+  Silhouette_Score = c(
+    mean_sil_kmeans,
+    mean_sil_hc,
+    mean_sil_gmm,
+    mean_sil_db
+  )
+)
+print("Silhouette Score Comparison:")
+print(silhouette_comparison)
+
+#Clusters (Cluster Size)
+cluster_sizes <- data.frame(
+  Algorithm = c("K-Means", "Hierarchical", "DBSCAN", "GMM"),
+  Num_Clusters = c(
+    length(unique(kmeans_clusters)),
+    length(unique(hc_cluster)),
+    length(unique(dbscan_clusters[dbscan_clusters != 0])), #without noise 
+    length(unique(gmm_clusters))
+  ),
+  Cluster_Sizes = c(
+    paste(table(kmeans_clusters), collapse = ", "),
+    paste(table(hc_cluster), collapse = ", "),
+    paste(table(dbscan_clusters[dbscan_clusters != 0]), collapse = ", "),
+    paste(table(gmm_clusters), collapse = ", ")
+  )
+)
+
+cluster_sizes
+
+#end--------------------------------------
 
 
 # Gwargios Task
