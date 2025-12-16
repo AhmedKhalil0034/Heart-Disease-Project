@@ -56,8 +56,6 @@ boxplot(data[, numeric_cols], main = "After Handling Outliers")
 
 
 
-
-
 #Feature Engineering & Preprocessing
 #make age groups
 data$AgeGroup <- "Senior" # Default
@@ -95,7 +93,7 @@ plot(1:10, wss_values,
      xlab = "Number of Clusters ",
      ylab = "Total Within-Cluster Sum of Squares (WSS)",
      main = "Elbow Method Using WSS")
-#  the best k = 2 for all features 
+#  the best k = 2 for all numeric features
 kc <- kmeans(data_scaled, centers = 2 , nstart = 25,
              iter.max = 100 )
 kc
@@ -110,7 +108,7 @@ bss <-kc$betweenss
 ratio <- bss / tss
 tss
 bss 
-ratio # 24.7 %
+ratio # 25.13 %
 
 # draw clusters 
 fviz_cluster(kc, data = data_scaled)
@@ -129,7 +127,7 @@ bss <-kc1$betweenss
 ratio <- bss / tss
 tss
 bss 
-ratio # 83.18 % 
+ratio # 83.4 % 
 # Subset 2
 data2 <- data[, c("age", "chol", "thalach")]
 data_scaled2 <- scale(data2)
@@ -145,7 +143,7 @@ bss <-kc2$betweenss
 ratio <- bss / tss
 tss
 bss 
-ratio # 47.5% 
+ratio # 48.6% 
 # Subset 3
 data3 <- data[, c("age", "oldpeak", "chol")]
 data_scaled3 <- scale(data3)
@@ -162,7 +160,7 @@ bss <-kc3$betweenss
 ratio <- bss / tss
 tss
 bss 
-ratio # 45.6%
+ratio # 46.8%
 
 
 

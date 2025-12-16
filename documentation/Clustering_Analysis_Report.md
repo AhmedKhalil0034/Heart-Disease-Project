@@ -124,14 +124,14 @@ fviz_nbclust(data_scaled, kmeans, method="silhouette")
 **Algorithm Parameters:**
 - Centers: 2 (for full feature set), 3-4 (for feature subsets)
 - nstart: 25 (multiple random starts)
-- iter.max: 500 (maximum iterations)
+- iter.max: 100 (maximum iterations)
 
 **Feature Subset Experiments:**
 
 1. **All Features (5 variables)**: age, trestbps, chol, thalach, oldpeak → k=2
-2. **Subset 1 (thalach, restecg)** → k=4, BSS/TSS = 83.18%
-3. **Subset 2 (age, chol, thalach)** → k=3, BSS/TSS = 47.5%
-4. **Subset 3 (age, oldpeak, chol)** → k=3, BSS/TSS = 45.6%
+2. **Subset 1 (thalach, restecg)** → k=4, BSS/TSS = 83.4%
+3. **Subset 2 (age, chol, thalach)** → k=3, BSS/TSS = 48.6%
+4. **Subset 3 (age, oldpeak, chol)** → k=3, BSS/TSS = 46.8%
 
 #### 2.4.2 DBSCAN (Density-Based Spatial Clustering)
 
@@ -209,7 +209,7 @@ Measures how similar an object is to its own cluster compared to other clusters.
 **2. Between-Cluster Sum of Squares / Total Sum of Squares (BSS/TSS)**
 Measures the proportion of variance explained by clustering:
 ```r
-tss <- sum(scale(data_scaled, scale = FALSE)^2)
+tss<-kc1$totss
 bss <- kc$betweenss
 ratio <- bss / tss
 ```
@@ -268,7 +268,7 @@ Our comprehensive clustering analysis revealed significant heterogeneity in the 
 **Performance Metrics:**
 - Total Sum of Squares (TSS): [computed value]
 - Between-Cluster Sum of Squares (BSS): [computed value]
-- **BSS/TSS Ratio: 24.7%**
+- **BSS/TSS Ratio: 25.13%**
 
 This relatively low variance explanation suggests that using all features introduces noise and reduces cluster separation quality.
 
@@ -279,7 +279,7 @@ This relatively low variance explanation suggests that using all features introd
 #### 3.3.2 Feature Subset Results
 
 **Subset 1: thalach + restecg (k=4)**
-- **BSS/TSS Ratio: 83.18%** ✓ BEST PERFORMANCE
+- **BSS/TSS Ratio: 83.4%** ✓ BEST PERFORMANCE
 - Silhouette Score: [highest among K-Means variants]
 
 ![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_fb76b117.jpg)
@@ -289,13 +289,13 @@ This relatively low variance explanation suggests that using all features introd
 **Interpretation:** Maximum heart rate (thalach) and resting electrocardiographic results (restecg) capture the most discriminative information for patient segmentation. The 83.18% variance explanation represents a 3.4× improvement over the full feature set.
 
 **Subset 2: age + chol + thalach (k=3)**
-- BSS/TSS Ratio: 47.5%
+- BSS/TSS Ratio: 48.6%
 - Moderate performance improvement over full features
 ![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_b20e0fd3.jpg)
 
 *Figure 4: Optimal clustering  (k=3). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 **Subset 3: age + oldpeak + chol (k=3)**
-- BSS/TSS Ratio: 45.6%
+- BSS/TSS Ratio: 46.8%
 - Similar performance to Subset 2
 ![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_f8dbfbbe.jpg)
 
