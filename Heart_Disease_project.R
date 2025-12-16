@@ -207,8 +207,8 @@ print("Results show 3 clusters and 10 noise points.")
 # DBSCAN Model 2: Subsetting Features (age, chol, thalach)
 # find best eps and min points it is 3 feature the minpoints= 2 * number of features
 kNNdistplot(data_scaled2, k =6)
-abline(h = 1.5, col = "red") 
-db2 <- dbscan(data_scaled2, eps = 1.5, minPts = 6)
+abline(h = 1, col = "red") 
+db2 <- dbscan(data_scaled2, eps = 1, minPts = 6)
 # Visualization
 pca_2 <- prcomp(data_scaled2, scale. = FALSE)
 pca_data_2 <- as.data.frame(pca_2$x[, 1:2])
@@ -224,8 +224,8 @@ print("Results show 1 cluster and 1 noise point")
 # DBSCAN Model 3: Subsetting Features (age, oldpeak, chol)
 # find best eps and min points it is 3 feature the minpoints= 2 * number of features
 kNNdistplot(data_scaled3, k =6)
-abline(h = 1.5, col = "red") 
-db3 <- dbscan(data_scaled3, eps = 1.5, minPts = 6)
+abline(h = 1.1, col = "red") 
+db3 <- dbscan(data_scaled3, eps = 1.1, minPts = 6)
 # Visualization 
 pca_3 <- prcomp(data_scaled3, scale. = FALSE)
 pca_data_3 <- as.data.frame(pca_3$x[, 1:2])
@@ -242,7 +242,7 @@ print("Results show 1 cluster and 4 noise points.")
 comparison_df <- data.frame(
   Model = c("A (Baseline)", "B (thalach, restecg)", "C (age, chol, thalach)", "D (age, oldpeak, chol)"),
   Features = c("All 5 Numeric", "thalach, restecg", "age, chol, thalach", "age, oldpeak, chol"),
-  Eps = c(2.0, 0.25, 1.5, 1.5),
+  Eps = c(2.0, 0.25, 1, 1.1),
   MinPts = c(10, 4, 6, 6),
   Num_Clusters = c(length(table(db_base$cluster)) - 1,
                    length(table(db1$cluster)) - 1,
@@ -661,6 +661,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
