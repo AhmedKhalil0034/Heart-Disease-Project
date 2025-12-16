@@ -209,7 +209,7 @@ Measures how similar an object is to its own cluster compared to other clusters.
 **2. Between-Cluster Sum of Squares / Total Sum of Squares (BSS/TSS)**
 Measures the proportion of variance explained by clustering:
 ```r
-tss <- sum(scale(data_scaled, scale = FALSE)^2)
+tss<-kc$totss
 bss <- kc$betweenss
 ratio <- bss / tss
 ```
