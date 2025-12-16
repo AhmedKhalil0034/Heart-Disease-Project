@@ -67,11 +67,11 @@ plot(1:10, wss_values,
      main = "Elbow Method Using WSS")
 #  the best k = 2 for all features 
 kc <- kmeans(data_scaled, centers = 2 , nstart = 25,
-             iter.max = 500 )
+             iter.max = 100 )
 kc
 fviz_cluster(kc, data = data_scaled)
 # Total sum of squares
-tss <- sum(scale(data_scaled, scale = FALSE)^2)
+tss<-kc$totss
 
 # Between-cluster sum of squares
 bss <-kc$betweenss
@@ -89,14 +89,12 @@ data1 <- data[, c("thalach","restecg")]
 data_scaled1 <- scale(data1)
 fviz_nbclust(data_scaled1, kmeans, method = "wss")
 fviz_nbclust(data_scaled1, kmeans, method = "silhouette")
-kc1 <- kmeans(data_scaled1, centers = 4, nstart = 25, iter.max = 500)
+kc1 <- kmeans(data_scaled1, centers = 4, nstart = 25, iter.max = 100)
 fviz_cluster(kc1, data = data_scaled1)
 # Total sum of squares
-tss <- sum(scale(data_scaled1, scale = FALSE)^2)
-
+tss<-kc1$totss
 # Between-cluster sum of squares
 bss <-kc1$betweenss
-
 # Ratio BSS/TSS
 ratio <- bss / tss
 tss
@@ -107,11 +105,10 @@ data2 <- data[, c("age", "chol", "thalach")]
 data_scaled2 <- scale(data2)
 fviz_nbclust(data_scaled2, kmeans, method = "wss")
 fviz_nbclust(data_scaled2, kmeans, method = "silhouette")
-kc2 <- kmeans(data_scaled2, centers = 3,nstart = 25, iter.max = 500)
+kc2 <- kmeans(data_scaled2, centers = 3,nstart = 25, iter.max = 100)
 fviz_cluster(kc2, data = data_scaled2)
 # Total sum of squares
-tss <- sum(scale(data_scaled2, scale = FALSE)^2)
-
+tss<-kc2$totss
 # Between-cluster sum of squares
 bss <-kc2$betweenss
 # Ratio BSS/TSS
@@ -124,11 +121,10 @@ data3 <- data[, c("age", "oldpeak", "chol")]
 data_scaled3 <- scale(data3)
 fviz_nbclust(data_scaled3, kmeans, method = "wss")
 fviz_nbclust(data_scaled3, kmeans, method = "silhouette")
-kc3 <- kmeans(data_scaled3, centers = 3,nstart = 25, iter.max = 500)
+kc3 <- kmeans(data_scaled3, centers = 3,nstart = 25, iter.max = 100)
 fviz_cluster(kc3, data = data_scaled3)
 # Total sum of squares
-tss <- sum(scale(data_scaled3, scale = FALSE)^2)
-
+tss<-kc3$totss
 # Between-cluster sum of squares
 bss <-kc3$betweenss
 
