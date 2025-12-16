@@ -415,16 +415,107 @@ This relatively low variance explanation suggests that using all features introd
 **Cluster Characteristics:**
 The GMM identified [number] distinct patient subgroups with probabilistic memberships, allowing soft assignment of patients to multiple clusters based on likelihood.
 
+# Clustering Analysis using GMM
+
+### 1. Gaussian Mixture Model (GMM)
+GMM is a probabilistic clustering approach that assumes data is generated from a mixture of Gaussian distributions. Each cluster is represented by a Gaussian component defined by its mean and covariance. Unlike K-Means, GMM can model overlapping clusters and non-spherical shapes.
+
+The **mclust** package was used, which automatically selects:
+- The optimal covariance structure
+- The optimal number of clusters
+
+using the **Bayesian Information Criterion (BIC)**.
+
+---
+
+## 2. GMM Model Selection
+
+The BIC curve indicated that the **VEV covariance model** (ellipsoidal clusters with equal shape but variable volume and orientation) with **5 clusters** achieved the highest BIC value.
+
+**Selected Model:** VEV  
+**Number of Clusters:** 5
+
+This confirms that the data contains complex, overlapping structures that are better captured by ellipsoidal Gaussian components.
+
+---
+
+## 3. GMM Clustering Results
+
+### 3.1 Cluster Sizes (GMM)
+| Cluster | Size |
+|-------|------|
+| 1 | 86 |
+| 2 | 10 |
+| 3 | 57 |
+| 4 | 80 |
+| 5 | 69 |
+
+The clusters are reasonably balanced, with one small but distinct cluster, indicating the presence of a specific subgroup in the data.
+
+### 3.2 Cluster-wise Feature Means (Standardized)
+The mean values of features per cluster show clear differences across age, heart rate (thalach), and oldpeak, indicating meaningful segmentation of patients based on cardiovascular characteristics.
+
+---
+
+## 4. Visualization Analysis
+
+- **GMM Classification Plot:** Shows ellipsoidal clusters with overlapping regions, reflecting real-world medical data distributions.
+
+![Plot: GMM Classification](./Capture.PNG)
+*Figure 15: Scatter plot showing data points colored by GMM cluster assignments.
+The GMM model identified 5 clusters with ellipsoidal shapes (VEV covariance model), capturing overlapping and non-spherical structures in the data.*
+
+- **BIC Plot:** Demonstrates how the VEV model with 5 components optimally balances model complexity and goodness of fit.
+
+![Plot: GMM Classification](./Capture1.PNG)
+*Figure 16: BIC values for different covariance models and number of components.
+The VEV model with 5 components achieved the highest BIC score, indicating the optimal GMM configuration.*
+
+---
+
+## 5. Model Evaluation using Silhouette Score
+
+The **silhouette score** measures how well data points fit within their assigned clusters compared to other clusters. Scores range from -1 to 1, where higher values indicate better-defined clusters.
+
+| Model | Silhouette Score |
+|------|------------------|
+| K-Means | 0.189 |
+| Hierarchical | 0.173 |
+| GMM | 0.160 |
+| DBSCAN | 0.364 |
+
+### Interpretation:
+- **DBSCAN** achieved the highest silhouette score, but it produced only **one dominant cluster**, which limits interpretability.
+- **GMM**, despite a lower silhouette score, provided richer and more meaningful cluster structures.
+- **K-Means** and **Hierarchical** clustering showed similar moderate performance but were limited by rigid distance assumptions.
+
+---
+
+## 6. Cluster Structure Comparison
+
+| Algorithm | Number of Clusters | Cluster Sizes |
+|---------|------------------|---------------|
+| K-Means | 2 | 129, 173 |
+| Hierarchical | 2 | 177, 125 |
+| DBSCAN | 1 | 295 |
+| GMM | 5 | 86, 10, 57, 80, 69 |
+
+GMM produced the most detailed segmentation of the dataset, capturing subtle variations that other algorithms failed to identify.
+
+---
+
+## 7. Conclusion
+
+Although DBSCAN achieved the highest silhouette score, it failed to provide meaningful multi-cluster segmentation. **Gaussian Mixture Models (GMM)** proved to be the most informative approach, as they:
+- Automatically determined the optimal number of clusters
+- Modeled overlapping and non-spherical clusters
+- Provided probabilistic cluster assignments
+
+Therefore, GMM was the most suitable clustering algorithm for this dataset and offered the deepest insights into the underlying structure of heart disease-related features.
+
+---
+
 ### 3.7 Comparative Analysis of Clustering Algorithms
-
-**Silhouette Score Comparison:**
-
-| Algorithm | Silhouette Score | Interpretation |
-|-----------|-----------------|----------------|
-| **K-Means** | [value] | [Good/Moderate/Weak] cluster structure |
-| **Hierarchical** | [value] | [Good/Moderate/Weak] cluster structure |
-| **DBSCAN** | [value]* | [Good/Moderate/Weak] cluster structure |
-| **GMM** | [value] | ✓ **Best performance** |
 
 *DBSCAN silhouette calculated excluding noise points
 
