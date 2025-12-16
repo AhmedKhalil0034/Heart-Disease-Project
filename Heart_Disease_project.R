@@ -481,6 +481,10 @@ sil_engineered <- silhouette(kmeans_engineered$cluster, dist(engineered_features
 avg_sil_engineered <- mean(sil_engineered[, 3])
 
 # 4
+# Baseline clustering using all features
+kmeans_all <- kmeans(data_scaled, centers = 3, nstart = 25)
+sil_all <- silhouette(kmeans_all$cluster, dist(data_scaled))
+baseline_sil <- mean(sil_all[, 3])                         
 # feature comparison table
 feature_comparison <- data.frame(
   Feature_Set = c("All Features (12)", "Cardiovascular (3)", "Clinical (4)",
@@ -630,6 +634,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
