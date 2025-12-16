@@ -154,7 +154,7 @@ abline(h = 2, col = "red")
 
    * `eps = 2`, `minPts = 10`
    * Clusters: 1
-   * Noise points: 7
+   * Noise points: 2
 
 2. **Subset 1 (thalach, restecg)**
 
@@ -164,13 +164,13 @@ abline(h = 2, col = "red")
 
 3. **Subset 2 (age, chol, thalach)**
 
-   * `eps = 1.5`, `minPts = 6`
+   * `eps = 1`, `minPts = 6`
    * Clusters: 1
    * Noise points: 1
 
 4. **Subset 3 (age, oldpeak, chol)**
 
-   * `eps = 1.5`, `minPts = 6`
+   * `eps = 1.1`, `minPts = 6`
    * Clusters: 1
    * Noise points: 4
 
@@ -346,9 +346,9 @@ This relatively low variance explanation suggests that using all features introd
 | k-NN Distance Plot | DBSCAN Clusters |
 |------------------|----------------|
 | ![k-NN Distance Plot Subset 2](./eps3.png) | ![DBSCAN Clusters Subset 2](./dbscan3.png) |
-| *Figure 6.1: k-NN plot for subset features. Suggested `eps = 1.5`.* | *Figure 6.2: Clustering visualization shows a single cluster with one noise point.* |
+| *Figure 6.1: k-NN plot for subset features. Suggested `eps = 1`.* | *Figure 6.2: Clustering visualization shows a single cluster with one noise point.* |
 
-* `eps = 1.5`
+* `eps = 1`
 * `minPts = 6`
 * Number of Clusters: 1
 * Noise Points: 1
@@ -360,9 +360,9 @@ This relatively low variance explanation suggests that using all features introd
 | k-NN Distance Plot | DBSCAN Clusters |
 |------------------|----------------|
 | ![k-NN Distance Plot Subset 3](./eps4.png) | ![DBSCAN Clusters Subset 3](./dbscan4.png) |
-| *Figure 7.1: k-NN plot for subset features. Suggested `eps = 1.5`.* | *Figure 7.2: Clustering visualization shows a single dominant cluster with a few noise points (gray).* |
+| *Figure 7.1: k-NN plot for subset features. Suggested `eps = 1.1`.* | *Figure 7.2: Clustering visualization shows a single dominant cluster with a few noise points (gray).* |
 
-* `eps = 1.5`
+* `eps = 1.1`
 * `minPts = 6`
 * Number of Clusters: 1
 * Noise Points: 4
@@ -732,3 +732,4 @@ The complete R implementation of this analysis is available in `task.R`, includi
 ---
 
 *This report was generated as part of a Statistical Inference course project investigating unsupervised learning applications in medical data analysis.*
+
