@@ -140,8 +140,6 @@ ratio # 45.6%
 
 
 
-
-
 # DBSCAN
 
 library(dbscan)
@@ -169,6 +167,8 @@ kNNdistplot(data_scaled1, k =4)
 abline(h = 0.25, col = "red") 
 db1 <- dbscan(data_scaled1, eps = 0.25, minPts = 4)
 # Visualization 
+plot_data1 <- data[, c("thalach", "restecg")]
+plot_data1$DBSCAN_Cluster <- as.factor(db1$cluster)
 plot_dbscan1 <- ggplot(plot_data1, aes(x = thalach, y = restecg, color = as.factor(DBSCAN_Cluster))) +
   geom_point(alpha = 0.8, size = 3) +
   scale_color_manual(values = c("0" = "gray50", "1" = "blue", "2" = "green", "3" = "orange")) +
@@ -184,6 +184,9 @@ kNNdistplot(data_scaled2, k =6)
 abline(h = 1.5, col = "red") 
 db2 <- dbscan(data_scaled2, eps = 1.5, minPts = 6)
 # Visualization
+pca_2 <- prcomp(data_scaled2, scale. = FALSE)
+pca_data_2 <- as.data.frame(pca_2$x[, 1:2])
+pca_data_2$DBSCAN_Cluster <- as.factor(db2$cluster)
 plot_dbscan2 <- ggplot(pca_data_2, aes(x = PC1, y = PC2, color = as.factor(DBSCAN_Cluster))) +
   geom_point(alpha = 0.8, size = 3) +
   scale_color_manual(values = c("0" = "gray50", "1" = "blue")) +
@@ -198,6 +201,9 @@ kNNdistplot(data_scaled3, k =6)
 abline(h = 1.5, col = "red") 
 db3 <- dbscan(data_scaled3, eps = 1.5, minPts = 6)
 # Visualization 
+pca_3 <- prcomp(data_scaled3, scale. = FALSE)
+pca_data_3 <- as.data.frame(pca_3$x[, 1:2])
+pca_data_3$DBSCAN_Cluster <- as.factor(db3$cluster)
 plot_dbscan3 <- ggplot(pca_data_3, aes(x = PC1, y = PC2, color = as.factor(DBSCAN_Cluster))) +
   geom_point(alpha = 0.8, size = 3) +
   scale_color_manual(values = c("0" = "gray50", "1" = "blue")) +
@@ -211,9 +217,7 @@ comparison_df <- data.frame(
   Model = c("A (Baseline)", "B (thalach, restecg)", "C (age, chol, thalach)", "D (age, oldpeak, chol)"),
   Features = c("All 5 Numeric", "thalach, restecg", "age, chol, thalach", "age, oldpeak, chol"),
   Eps = c(2.0, 0.25, 1.5, 1.5),
-  
   MinPts = c(10, 4, 6, 6),
-  
   Num_Clusters = c(length(table(db_base$cluster)) - 1,
                    length(table(db1$cluster)) - 1,
                    length(table(db2$cluster)) - 1,
@@ -231,7 +235,6 @@ print(comparison_df)
 print("The most influential features for DBSCAN clustering are thalach and restecg (Model B).")
 print("This combination produced 3 distinct clusters, showing clear density separation.")
 print("Models including age and chol failed to separate the data, resulting in one dominant cluster.")
-
 
 
 
@@ -532,6 +535,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
