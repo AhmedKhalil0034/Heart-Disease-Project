@@ -209,7 +209,7 @@ Measures how similar an object is to its own cluster compared to other clusters.
 **2. Between-Cluster Sum of Squares / Total Sum of Squares (BSS/TSS)**
 Measures the proportion of variance explained by clustering:
 ```r
-tss<-kc$totss
+tss <- sum(scale(data_scaled, scale = FALSE)^2)
 bss <- kc$betweenss
 ratio <- bss / tss
 ```
@@ -400,22 +400,6 @@ This relatively low variance explanation suggests that using all features introd
 - Dendrogram height suggests strong separation between major clusters
 
 ### 3.6 Gaussian Mixture Model Results
-
-![GMM Classification](./WhatsApp%20Image%202025-12-11%20at%2017.48.44_b20e0fd3.jpg)
-
-*Figure 10: GMM classification plot showing probabilistic cluster assignments.*
-
-**Optimal Components:** [automatically selected by BIC]
-**Model Type:** [e.g., VEV, EII, etc.]
-
-![BIC Plot](./WhatsApp%20Image%202025-12-11%20at%2017.48.44_f8dbfbbe.jpg)
-
-*Figure 11: BIC values for different GMM models. Lower BIC indicates better model fit penalized for complexity.*
-
-**Cluster Characteristics:**
-The GMM identified [number] distinct patient subgroups with probabilistic memberships, allowing soft assignment of patients to multiple clusters based on likelihood.
-
-# Clustering Analysis using GMM
 
 ### 1. Gaussian Mixture Model (GMM)
 GMM is a probabilistic clustering approach that assumes data is generated from a mixture of Gaussian distributions. Each cluster is represented by a Gaussian component defined by its mean and covariance. Unlike K-Means, GMM can model overlapping clusters and non-spherical shapes.
