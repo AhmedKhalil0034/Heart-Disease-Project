@@ -272,7 +272,7 @@ Our comprehensive clustering analysis revealed significant heterogeneity in the 
 
 This relatively low variance explanation suggests that using all features introduces noise and reduces cluster separation quality.
 
-![K-Means Clusters](./WhatsAppImage2025-12-11at17.48.44_02fadf07.jpg)
+![K-Means Clusters](./Screenshot(16).png)
 
 *Figure 2: K-Means clustering visualization with all features (k=2). The clusters show moderate overlap, indicating suboptimal separation.*
 
@@ -282,7 +282,7 @@ This relatively low variance explanation suggests that using all features introd
 - **BSS/TSS Ratio: 83.4%** ✓ BEST PERFORMANCE
 - Silhouette Score: [highest among K-Means variants]
 
-![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_fb76b117.jpg)
+![Best Subset Clusters](./Screenshot(17).png)
 
 *Figure 3: Optimal clustering using thalach and restecg features (k=4). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 
@@ -291,13 +291,13 @@ This relatively low variance explanation suggests that using all features introd
 **Subset 2: age + chol + thalach (k=3)**
 - BSS/TSS Ratio: 48.6%
 - Moderate performance improvement over full features
-![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_b20e0fd3.jpg)
+![Best Subset Clusters](./Screenshot(18).png)
 
 *Figure 4: Optimal clustering  (k=3). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 **Subset 3: age + oldpeak + chol (k=3)**
 - BSS/TSS Ratio: 46.8%
 - Similar performance to Subset 2
-![Best Subset Clusters](./WhatsAppImage2025-12-11at17.48.44_f8dbfbbe.jpg)
+![Best Subset Clusters](./Screenshot(19).png)
 
 *Figure 5: Optimal clustering  (k=3). Clear cluster separation with minimal overlap demonstrates the power of strategic feature selection.*
 ### 3.4 DBSCAN Clustering Performance
