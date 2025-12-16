@@ -26,6 +26,37 @@ data$cp <- as.factor(data$cp)
 data$fbs <- as.factor(data$fbs)
 data$exang <- as.factor(data$exang)
 str(data)
+numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak")
+data_numeric <- data[, numeric_cols]
+boxplot(data_numeric, main = "Before Handling Outliers")
+handle_outliers_iqr <- function(x) {
+  Q1 <- quantile(x, 0.25)
+  Q3 <- quantile(x, 0.75)
+  IQR <- Q3 - Q1
+  lower <- Q1 - 1.5 * IQR
+  upper <- Q3 + 1.5 * IQR
+  x[x < lower] <- lower
+  x[x > upper] <- upper
+  return(x)
+}
+count_outliers_iqr <- function(x) {
+  Q1 <- quantile(x, 0.25)
+  Q3 <- quantile(x, 0.75)
+  IQR <- Q3 - Q1
+  lower <- Q1 - 1.5 * IQR
+  upper <- Q3 + 1.5 * IQR
+  sum(x < lower | x > upper)
+}
+outliers_before <- sapply(data[, numeric_cols], count_outliers_iqr)
+data[, numeric_cols] <- lapply(data[, numeric_cols], handle_outliers_iqr)
+outliers_after <- sapply(data[, numeric_cols], count_outliers_iqr)
+outlier_summary <- data.frame(Feature = numeric_cols,Outliers_Before = outliers_before,Outliers_After = outliers_after)
+print(outlier_summary)
+boxplot(data[, numeric_cols], main = "After Handling Outliers")
+
+
+
+
 
 #Feature Engineering & Preprocessing
 #make age groups
@@ -39,7 +70,6 @@ data$BPCategory[data$trestbps < 130] <- "Elevated"
 data$BPCategory[data$trestbps < 120] <- "Normal"
 data$BPCategory <- as.factor(data$BPCategory)
 #creating a subset of numeric columns
-numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak") 
 clustering_data <- data[, numeric_cols]
 #Scaling
 data_scaled <- scale(clustering_data)
@@ -631,6 +661,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
