@@ -5,6 +5,8 @@ install.packages("dbscan")
 install.packages("ggplot2")
 install.packages("clusterCrit")
 install.packages("dendextend")
+install.packages("mclust")
+
 
 
 # Data Acquisition & Cleaning
@@ -659,6 +661,7 @@ plot(data$age, data$chol, col = data$KMeans_Cluster, pch = 19,
 legend("topright", legend = paste("Cluster", 1:3), col = 1:3, pch = 19, cex = 0.7)
 par(mfrow = c(1, 1))
 print("\nCreated 6 within-cluster relationship scatter plots using available features\n")
+
 
 
 
