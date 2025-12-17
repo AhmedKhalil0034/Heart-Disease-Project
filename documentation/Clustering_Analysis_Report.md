@@ -107,6 +107,43 @@ data_scaled <- scale(clustering_data)
 ```
 Z-score standardization was applied to numeric features to ensure equal weighting in distance-based clustering algorithms.
 
+
+**Step 6: Handling Outliers**
+
+```r
+# Select numeric columns
+numeric_cols <- c("age", "trestbps", "chol", "thalach", "oldpeak")
+data_numeric <- data[, numeric_cols]
+
+# Visualize before handling outliers
+boxplot(data_numeric, main = "Before Handling Outliers")
+
+# Define IQR-based outlier handling function
+handle_outliers_iqr <- function(x) {
+  Q1 <- quantile(x, 0.25)
+  Q3 <- quantile(x, 0.75)
+  IQR <- Q3 - Q1
+  lower <- Q1 - 1.5 * IQR
+  upper <- Q3 + 1.5 * IQR
+  x[x < lower] <- lower
+  x[x > upper] <- upper
+  return(x)
+}
+
+# Apply outlier handling
+data[, numeric_cols] <- lapply(data[, numeric_cols], handle_outliers_iqr)
+
+# Visualize after handling outliers
+boxplot(data[, numeric_cols], main = "After Handling Outliers")
+```
+| Before Handling Outliers | After Handling Outliers |
+|------------------|----------------|
+| ![Before Handling Outliers](./beforeiqr.png) | ![After Handling Outliers](./afteriqr.png) |
+
+
+Outliers were identified using the Interquartile Range (IQR) method and replaced with the nearest threshold value to reduce their impact on subsequent analyses. This ensures a more balanced distribution for numeric features without removing data points.
+
+
 ### 2.4 Clustering Algorithms
 
 #### 2.4.1 K-Means Clustering
